@@ -170,35 +170,35 @@ function renderPos(){
   const dis=S.canWrite?'':'disabled';
   const wcell=v=>{const w=totV?v/totV:0;return `<td class="n"><div style="display:flex;gap:6px;align-items:center;justify-content:flex-end">${num(w*100,1)} %<div class="bar" style="width:60px"><i style="width:${Math.min(100,w*100/25*100)}%"></i></div></div></td>`};
   const stockRow=p=>{const i=info(p.ticker), plp=p.cost?p.value/p.cost-1:0;
-    return `<tr><td><span class="tk">${esc(p.ticker)}</span>${meta().catalog?.[p.ticker]?.flag?` <span class="chip flag">${esc(meta().catalog[p.ticker].flag)}</span>`:''}<span class="nm">${esc(i.name)}</span></td><td>${brkSel('t',p.ticker,i.broker)}</td>
+    return `<tr><td><span class="tk">${esc(p.ticker)}</span>${meta().catalog?.[p.ticker]?.flag?` <span class="chip flag">${esc(meta().catalog[p.ticker].flag)}</span>`:''}<span class="nm">${esc(i.name)}</span></td><td class="n">${eur(p.value)}</td><td>${brkSel('t',p.ticker,i.broker)}</td>
     <td class="n">${num(p.qty,0)}</td><td class="n">${num(p.cost/p.qty)}</td><td class="n">${eur(p.cost)}</td>
     <td class="n"><input class="price" type="number" step="any" data-t="${esc(p.ticker)}" id="px-${esc(p.ticker)}" value="${p.ref}" ${dis} aria-label="Precio de referencia ${esc(p.ticker)}"><span class="nm" style="text-align:right">${esc(p.refSrc)} · ${p.refDate.split('-').reverse().join('/')}</span></td>
-    <td class="n">${eur(p.value)}</td><td class="n ${plp>=0?'pos':'neg'}">${pct(plp)}</td>
+    <td class="n ${plp>=0?'pos':'neg'}">${pct(plp)}</td>
     <td class="n">${eur(p.div,2)}</td><td class="n">${eur(p.div12,2)}<span class="nm">${p.cost?num(p.div12/p.cost*100,1)+' % s/coste':''}</span></td>
     <td class="n">${num(p.fees/(p.cost||1)*100,1)} %</td>${wcell(p.value)}</tr>`};
   const sumS=L=>L.reduce((a,p)=>({c:a.c+p.cost,v:a.v+p.value,d:a.d+p.div,d12:a.d12+p.div12,f:a.f+p.fees}),{c:0,v:0,d:0,d12:0,f:0});
-  const subS=(label,T)=>`<tr class="sub"><td>${label}</td><td></td><td></td><td></td><td class="n">${eur(T.c)}</td><td></td><td class="n">${eur(T.v)}</td><td class="n ${T.v>=T.c?'pos':'neg'}">${T.c?pct(T.v/T.c-1):''}</td><td class="n">${eur(T.d,2)}</td><td class="n">${eur(T.d12,2)}</td><td class="n">${num(T.f/(T.c||1)*100,1)} %</td>${wcell(T.v)}</tr>`;
+  const subS=(label,T)=>`<tr class="sub"><td>${label}</td><td class="n">${eur(T.v)}</td><td></td><td></td><td></td><td class="n">${eur(T.c)}</td><td></td><td class="n ${T.v>=T.c?'pos':'neg'}">${T.c?pct(T.v/T.c-1):''}</td><td class="n">${eur(T.d,2)}</td><td class="n">${eur(T.d12,2)}</td><td class="n">${num(T.f/(T.c||1)*100,1)} %</td>${wcell(T.v)}</tr>`;
   const planRow=p=>{const id=esc(p.id);
-    return `<tr><td><span class="tk">${esc(p.name)}</span> <span class="chip">${esc(p.kind)}</span><span class="nm">${esc(p.manager)} · acumulación</span></td><td>${brkSel('p',p.id,normBroker(p.broker||p.manager))}</td>
+    return `<tr><td><span class="tk">${esc(p.name)}</span> <span class="chip">${esc(p.kind)}</span><span class="nm">${esc(p.manager)} · acumulación</span></td><td class="n"><input class="plan" type="number" step="any" data-id="${id}" data-f="value" id="pv-${id}" value="${Math.round(p.value*100)/100}" ${dis} aria-label="Valor total ${esc(p.name)}"></td><td>${brkSel('p',p.id,normBroker(p.broker||p.manager))}</td>
     <td class="n"><input class="plan" type="number" step="any" data-id="${id}" data-f="units" id="pu-${id}" value="${p.units??''}" ${dis} aria-label="Participaciones ${esc(p.name)}"></td>
     <td class="n">${p.contributed!=null&&p.units?num(p.contributed/p.units):'—'}</td>
     <td class="n"><input class="plan" type="number" step="any" data-id="${id}" data-f="contributed" id="pc-${id}" value="${p.contributed??''}" placeholder="aportado" ${dis} aria-label="Aportado a ${esc(p.name)}"></td>
     <td class="n"><input class="plan" type="number" step="any" data-id="${id}" data-f="nav" id="pn-${id}" value="${p.nav??''}" ${dis} aria-label="Valor liquidativo ${esc(p.name)}"><span class="nm" style="text-align:right">${esc(p.navSrc||'manual')} · ${(p.navDate||'').split('-').reverse().join('/')}</span></td>
-    <td class="n"><input class="plan" type="number" step="any" data-id="${id}" data-f="value" id="pv-${id}" value="${Math.round(p.value*100)/100}" ${dis} aria-label="Valor total ${esc(p.name)}"></td><td class="n ${p.pl==null?'muted':p.pl>=0?'pos':'neg'}">${p.pl==null?'falta aportado':pct(p.value/p.contributed-1)}</td>
+    <td class="n ${p.pl==null?'muted':p.pl>=0?'pos':'neg'}">${p.pl==null?'falta aportado':pct(p.value/p.contributed-1)}</td>
     <td class="n muted">no reparte</td><td class="n muted">—</td><td class="n muted">—</td>${wcell(p.value)}</tr>`};
   const E=P.filter(p=>info(p.ticker).kind==='ETF'), A=P.filter(p=>info(p.ticker).kind!=='ETF');
   const TE=sumS(E), TA=sumS(A), TB=sumS(P);
   const pv=PL.reduce((s,p)=>s+p.value,0), known=PL.filter(p=>p.contributed!=null), pc=known.reduce((s,p)=>s+p.contributed,0), pvk=known.reduce((s,p)=>s+p.value,0);
   const grp=(g,t,n)=>{const open=!S.collapsed.has(g);return `<tr class="grp"><td colspan="12"><button type="button" class="gtoggle" data-g="${g}" aria-expanded="${open}"><span class="chev" aria-hidden="true">▸</span>${t} <span class="muted" style="font-family:var(--f-body);font-weight:500">· ${n}</span></button></td></tr>`};
   const inG=(g,html)=>S.collapsed.has(g)?html.replaceAll('<tr>',`<tr data-g="${g}" hidden>`):html.replaceAll('<tr>',`<tr data-g="${g}">`);
-  const head=`<thead><tr><th>Activo</th><th>Bróker</th><th class="n">Acciones / partic.</th><th class="n">Coste medio</th><th class="n">Invertido</th><th class="n">Precio ref. / VL</th><th class="n">Valor</th><th class="n">Plusvalía</th><th class="n">Dividendos</th><th class="n">Div. 12 m</th><th class="n">Comis./coste</th><th class="n">Peso</th></tr></thead>`;
+  const head=`<thead><tr><th>Activo</th><th class="n">Valor</th><th>Bróker</th><th class="n">Acciones / partic.</th><th class="n">Coste medio</th><th class="n">Invertido</th><th class="n">Precio ref. / VL</th><th class="n">Plusvalía</th><th class="n">Dividendos</th><th class="n">Div. 12 m</th><th class="n">Comis./coste</th><th class="n">Peso</th></tr></thead>`;
   let body='';
   if(E.length)body+=grp('etf','ETF',`${E.length} posiciones · ${eur(TE.v)}`)+inG('etf',E.map(stockRow).join(''))+subS('Subtotal ETF',TE);
   if(A.length)body+=grp('acc','Acciones',`${A.length} posiciones · ${eur(TA.v)}`)+inG('acc',A.map(stockRow).join(''))+subS('Subtotal acciones',TA);
   if(P.length)body+=subS('TOTAL BOLSA',TB).replace('class="sub"','class="sub grand tbolsa"');
-  if(PL.length)body+=grp('plan','Planes de pensiones y fondos',`${PL.length} productos · ${eur(pv)}`)+inG('plan',PL.map(planRow).join(''))+
-    `<tr class="sub"><td>Subtotal planes y fondo</td><td></td><td></td><td></td><td class="n">${known.length?eur(pc)+(known.length<PL.length?' *':''):'—'}</td><td></td><td class="n">${eur(pv)}</td><td class="n ${pvk>=pc?'pos':'neg'}">${known.length?pct(pvk/pc-1):''}</td><td></td><td></td><td></td>${wcell(pv)}</tr>`;
-  body+=`<tr class="grand tpatri"><td>TOTAL PATRIMONIO INVERTIDO</td><td></td><td></td><td></td><td></td><td></td><td class="n">${eur(totV)}</td><td></td><td class="n">${eur(TB.d,2)}</td><td class="n">${eur(TB.d12,2)}</td><td></td><td class="n">100 %</td></tr>`;
+  if(PL.length)body+=grp('plan','Planes de pensiones y fondos',`${PL.length} productos · ${eur(pv)}`)+inG('plan',`<tr><th class="ph" scope="col">Producto</th><th class="ph n" scope="col">Valor total</th><th class="ph" scope="col">Bróker</th><th class="ph n" scope="col">Participaciones</th><th class="ph n" scope="col">Coste medio</th><th class="ph n" scope="col">Aportado</th><th class="ph n" scope="col">Valor liquidativo</th><th class="ph n" scope="col">Plusvalía</th><th class="ph n" scope="col">Dividendos</th><th class="ph n" scope="col">Div. 12 m</th><th class="ph n" scope="col">Comis./coste</th><th class="ph n" scope="col">Peso</th></tr>`+PL.map(planRow).join(''))+
+    `<tr class="sub"><td>Subtotal planes y fondo</td><td class="n">${eur(pv)}</td><td></td><td></td><td></td><td class="n">${known.length?eur(pc)+(known.length<PL.length?' *':''):'—'}</td><td></td><td class="n ${pvk>=pc?'pos':'neg'}">${known.length?pct(pvk/pc-1):''}</td><td></td><td></td><td></td>${wcell(pv)}</tr>`;
+  body+=`<tr class="grand tpatri"><td>TOTAL PATRIMONIO INVERTIDO</td><td class="n">${eur(totV)}</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${eur(TB.d,2)}</td><td class="n">${eur(TB.d12,2)}</td><td></td><td class="n">100 %</td></tr>`;
   $('#tPos').innerHTML=(P.length||PL.length)?head+`<tbody>${body}</tbody>`:`<tbody><tr><td class="empty">Aún no hay posiciones. Registra tu primera compra en «Compras y ventas».</td></tr></tbody>`;
   renderPosTotals(P,PL);
   const C=all.filter(p=>p.qty===0);

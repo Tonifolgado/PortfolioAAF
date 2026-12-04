@@ -85,6 +85,8 @@ tr.grp td{background:var(--sunk);font-family:var(--f-display);font-weight:700;fo
 tr.grp:hover td{background:var(--accent-soft)}
 tr.ygrp td{border-top:2px solid var(--line)}
 tr.sub td{font-weight:600;border-bottom:2px solid var(--line)}
+th.ph{top:auto;z-index:1}
+.tbl.stick th.ph:first-child{z-index:1;background:var(--sunk)}
 tr.grand td{font-weight:700;background:var(--sunk)}
 tr.tbolsa td{font-size:15px;padding-block:11px}
 tr.tbolsa td:first-child{font-family:var(--f-display);font-size:17px;letter-spacing:.03em}
