@@ -3614,7 +3614,8 @@
       "2026-03": 30275,
       "2026-05": 33750,
       "2026-07": 31600,
-      "2026-10": 29650
+      "2026-10": 29650,
+      "2026-12": 30190
      }
     },
     "inv": {
@@ -3652,7 +3653,8 @@
       "2026-03": 29900,
       "2026-05": 33980,
       "2026-07": 35625,
-      "2026-10": 35500
+      "2026-10": 35500,
+      "2026-12": 37110
      }
     },
     "pp": {
@@ -3698,7 +3700,8 @@
       "2026-03": 28100,
       "2026-05": 29300,
       "2026-07": 32550,
-      "2026-10": 33035
+      "2026-10": 33035,
+      "2026-12": 33105
      }
     }
    }
@@ -3710,9 +3713,9 @@
      "kind": "Fondo de inversión",
      "manager": "BBVA",
      "name": "BBVA Futuro Sostenible ISR",
-     "nav": 973.8,
-     "navDate": "2026-11-09",
-     "navSrc": "hoja Inversiones",
+     "nav": 1025.8,
+     "navDate": "2026-12-03",
+     "navSrc": "manual",
      "order": 3,
      "units": 8
     },
@@ -3721,8 +3724,8 @@
      "kind": "Plan de pensiones",
      "manager": "CaixaBank",
      "name": "CaixaBank Tendencias RV",
-     "nav": 37,
-     "navDate": "2026-11-22",
+     "nav": 39,
+     "navDate": "2026-12-03",
      "navSrc": "manual",
      "order": 1,
      "units": 607.4
@@ -3736,7 +3739,7 @@
      "navDate": "2026-11-09",
      "navSrc": "hoja Inversiones",
      "order": 2,
-     "units": 77
+     "units": 80
     }
    },
    "snapshots": [
@@ -3819,11 +3822,19 @@
      "bolsa": 24919,
      "date": "2026-11",
      "label": "nov 26"
+    },
+    {
+     "BBVAFS": 8206,
+     "CABKPP": 23689,
+     "SANPPE": 9600,
+     "bolsa": 25279,
+     "date": "2026-12",
+     "label": "dic 26"
     }
    ]
   }
  },
  "format": "PortfolioAAF",
- "savedAt": "2026-11-24T19:02:08.769924+00:00",
+ "savedAt": "2026-12-04T16:49:22.826678+00:00",
  "version": 1
 }
