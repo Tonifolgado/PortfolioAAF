@@ -110,6 +110,7 @@
         <label>Acciones<input id="oQty" type="number" min="0" step="any" required></label>
         <label>Precio (€)<input id="oPrice" type="number" min="0" step="any" required></label>
         <label>Comisión (€)<input id="oFee" type="number" min="0" step="any" value="0"></label>
+        <label id="lTotal"><span id="lTotalTxt">Total (con comisión)</span><output id="oTotal" class="calc" for="oQty oPrice oFee" aria-live="polite">—</output></label>
         <label id="lNote" hidden>Concepto<input id="oNote" placeholder="Custodia de valores"></label>
         <button class="btn" id="oSave" type="submit">Guardar orden</button>
       </form>

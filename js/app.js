@@ -436,10 +436,16 @@ $('#oName').addEventListener('input',()=>{const t=tickerByName($('#oName').value
   else if(S.oAuto==='name')S.oAuto=null;
   syncOrderForm()});
 ['#oType','#oBroker'].forEach(s=>$(s).addEventListener('input',syncOrderForm));
+// Total de la orden: compra = acciones × precio + comisión; venta = acciones × precio − comisión (lo que recibes); gasto = la comisión.
+function orderTotal(){const type=$('#oType').value,q=+$('#oQty').value||0,p=+$('#oPrice').value||0,f=+$('#oFee').value||0,o=$('#oTotal');
+  if(type==='fee'){$('#lTotalTxt').textContent='Total del gasto';o.value=f?eur(f,2):'—';o.title='';return}
+  const sell=type==='sell',g=q*p;$('#lTotalTxt').textContent=sell?'Neto recibido (− comisión)':'Total (con comisión)';
+  o.value=g?eur(sell?g-f:g+f,2):'—';o.title=g?`${num(q,q%1?4:0)} × ${num(p,3)} € ${sell?'−':'+'} ${num(f,2)} € de comisión`:''}
+['#oQty','#oPrice','#oFee','#oType'].forEach(s=>$(s).addEventListener('input',orderTotal));orderTotal();
 $('#oDate').value=today;$('#dDate').value=today;
 
 // Deja el formulario en blanco tras guardar (se conservan la fecha y el tipo de orden).
-function resetOrderForm(){safe('órdenes',renderOrders);['#oTicker','#oName','#oQty','#oPrice','#oNote','#oIsin'].forEach(q=>$(q).value='');$('#oFee').value='0';$('#oBroker').value='';$('#oKind').selectedIndex=0;S.oAuto=null;S.oTk=null;syncOrderForm()}
+function resetOrderForm(){safe('órdenes',renderOrders);['#oTicker','#oName','#oQty','#oPrice','#oNote','#oIsin'].forEach(q=>$(q).value='');$('#oFee').value='0';$('#oBroker').value='';$('#oKind').selectedIndex=0;S.oAuto=null;S.oTk=null;syncOrderForm();orderTotal()}
 $('#fOrder').addEventListener('submit',e=>{e.preventDefault();
   const type=$('#oType').value, date=$('#oDate').value, fee=+$('#oFee').value||0;
   let row;
